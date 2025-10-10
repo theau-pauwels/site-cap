@@ -43,8 +43,8 @@ const DemandePenne: React.FC = () => {
   };
 
   return (
-    <div className="max-w-lg mx-auto p-6 border rounded shadow bg-white flex flex-col gap-4">
-      <h1 className="text-2xl font-bold text-bleu mb-4">Demande de Penne</h1>
+    <div className="mx-auto flex w-full max-w-lg flex-col gap-4 rounded border bg-white px-4 py-5 shadow sm:px-6">
+      <h1 className="text-xl font-bold text-bleu sm:text-2xl">Demande de Penne</h1>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <div>
           <label className="text-bleu font-semibold mb-1 block">Couleur</label>
@@ -96,12 +96,15 @@ const DemandePenne: React.FC = () => {
           />
         </div>
 
-        <button type="submit" className="bg-bleu text-white p-2 rounded mt-2 hover:bg-blue-700">
+        <button
+          type="submit"
+          className="mt-1 rounded bg-bleu px-4 py-2 text-white transition hover:bg-blue-700"
+        >
           Envoyer la demande
         </button>
       </form>
 
-      {message && <p className="text-green-600 mt-2">{message}</p>}
+      {message && <p className="mt-2 text-sm text-green-600 sm:text-base">{message}</p>}
     </div>
   );
 };

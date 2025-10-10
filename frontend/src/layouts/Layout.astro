@@ -7,13 +7,20 @@ import { AstroFont } from "astro-font";
 
 import "@styles/base.css";
 
-const { title: page } = Astro.props;
+const {
+  title: pageTitle,
+  description: pageDescription,
+  canonical,
+} = Astro.props;
 
-const title = `CAP FPMs`;
+const site = Astro.site ?? new URL("https://cap.fede.fpms.ac.be");
+const title = pageTitle ? `${pageTitle} | CAP FPMs` : "CAP FPMs";
 const description =
+  pageDescription ??
   "La Fédération des étudiants FPMs aussi appelée la Fédé, a comme rôle de représenter les étudiants de la Polytech de Mons dans le contexte académique et folklorique";
-
-const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString().replace(/\/$/, "");
+const canonicalURL = new URL(canonical ?? Astro.url.pathname, site)
+  .toString()
+  .replace(/\/$/, "");
 ---
 
 <!doctype html>

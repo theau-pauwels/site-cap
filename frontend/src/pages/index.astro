@@ -8,12 +8,12 @@ import statueFPMs from "@images/statue-fpms.jpg";
 
 
 <Layout title="Accueil">
-  <main class="container mx-auto space-y-6 px-2 pt-4">
-<section
-      class="relative -z-10 h-[calc(100vh_-_15rem)] overflow-hidden rounded-3xl shadow-xl"
+  <main class="container mx-auto space-y-6 px-4 pb-10 pt-6 sm:space-y-8 lg:space-y-10">
+    <section
+      class="relative overflow-hidden rounded-3xl shadow-xl min-h-[18rem] sm:min-h-[24rem] lg:h-[calc(100vh_-_15rem)]"
     >
       <Image
-        class="-z-10 h-full object-cover"
+        class="absolute inset-0 h-full w-full object-cover"
         src={statueFPMs}
         alt="Statue des deux fondateurs de la Faculté polytechnique de Mons, Guibal et Devillez"
         quality={30}
@@ -21,9 +21,9 @@ import statueFPMs from "@images/statue-fpms.jpg";
         height={1280}
         format="webp"
       />
-      <div class="absolute inset-0 flex items-end pb-16">
+      <div class="absolute inset-0 flex items-end bg-gradient-to-t from-black/70 via-black/40 to-transparent pb-10 sm:pb-16">
         <h1
-          class="mx-auto w-[100%-3rem] max-w-4xl px-8 pe-16 text-4xl font-semibold text-white shadow-black text-shadow-title"
+          class="mx-auto w-full max-w-3xl px-4 text-2xl font-semibold leading-tight text-white text-shadow-title sm:px-8 sm:text-3xl lg:max-w-4xl lg:pe-16 lg:text-4xl"
         >
           Bienvenue sur le site de la
           <span
@@ -34,25 +34,24 @@ import statueFPMs from "@images/statue-fpms.jpg";
         </h1>
       </div>
     </section>
-<section
-  class="mx-auto max-w-5xl space-y-4 rounded-lg border-l-4 border-bleu bg-white px-8 py-6 font-medium shadow-box"
->
-  <h2 class="text-3xl font-bold text-bleu underline mb-4">À propos</h2>
-  <ul class="list-disc list-inside space-y-2 text-lg text-gray-800">
-    <li>
-      Ce site est le site officiel de la Centrale d'achat Polytech de la Faculté Polytechnique de Mons.
-    </li>
-    <li>
-      Notre objectif est de vous fournir vos pennes, insignes, tabliers de chimie et bien plus encore à des prix démocratiques.
-    </li>
-    <li>
-      Pour toutes questions, n'hésitez pas à contacter un membre du comité.
-    </li>
-    <li>
-      Toutes les commandes se font par enlèvement à la CAP au <strong>69 Boulevard Dolez à Mons</strong>.
-    </li>
-  </ul>
-</section>
-  <br/>
+    <section
+      class="mx-auto max-w-4xl space-y-4 rounded-lg border-l-4 border-bleu bg-white px-4 py-6 text-base font-medium shadow-box sm:px-6 sm:text-lg"
+    >
+      <h2 class="text-2xl font-bold text-bleu underline sm:text-3xl">À propos</h2>
+      <ul class="list-disc list-inside space-y-2 text-gray-800">
+        <li>
+          Ce site est le site officiel de la Centrale d'achat Polytech de la Faculté Polytechnique de Mons.
+        </li>
+        <li>
+          Notre objectif est de vous fournir vos pennes, insignes, tabliers de chimie et bien plus encore à des prix démocratiques.
+        </li>
+        <li>
+          Pour toutes questions, n'hésitez pas à contacter un membre du comité.
+        </li>
+        <li>
+          Toutes les commandes se font par enlèvement à la CAP au <strong>69 Boulevard Dolez à Mons</strong>.
+        </li>
+      </ul>
+    </section>
   </main>
 </Layout>

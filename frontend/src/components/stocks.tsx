@@ -79,7 +79,8 @@ const AdminPins: React.FC = () => {
     }
   };
 
-  if (loading) return <p>Chargement...</p>;
+  if (loading)
+    return <p className="text-center text-sm text-gray-600 sm:text-base">Chargement…</p>;
 
   // --- Normalisation catégorie
   const normalizeCategory = (cat: string | null | undefined) => {
@@ -150,8 +151,8 @@ const AdminPins: React.FC = () => {
     parsedPageInput !== currentPage;
 
   return (
-    <div className="flex flex-col items-center gap-8 p-6">
-      <h1 className="text-3xl font-bold mb-4 text-bleu">Gestion des Stocks</h1>
+    <div className="flex flex-col items-center gap-6 px-4 py-6 sm:gap-8 sm:px-6">
+      <h1 className="mb-2 text-2xl font-bold text-bleu sm:text-3xl">Gestion des Stocks</h1>
 
       {/* Recherche texte */}
       <input
@@ -162,7 +163,7 @@ const AdminPins: React.FC = () => {
           setCurrentPage(1);
         }}
         placeholder="Rechercher un article..."
-        className="border p-2 rounded w-full max-w-md mb-4"
+        className="mb-3 w-full max-w-md rounded border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
       />
 
       {/* Filtre catégorie */}
@@ -172,7 +173,7 @@ const AdminPins: React.FC = () => {
           setCategorySearch(e.target.value);
           setCurrentPage(1);
         }}
-        className="border p-2 rounded w-full max-w-md mb-4"
+        className="mb-4 w-full max-w-md rounded border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
       >
         <option value="">Toutes les catégories</option>
         {allCategories.map((cat) => (
@@ -183,28 +184,30 @@ const AdminPins: React.FC = () => {
       </select>
 
       {/* Liste des pins */}
-      <div className="w-full flex flex-col gap-8">
+      <div className="flex w-full flex-col gap-8">
         {sortedCategories.map((cat) => (
           <div key={cat}>
-            <h2 className="text-2xl text-bleu font-semibold mb-4">{cat}</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 w-full">
+            <h2 className="mb-4 text-xl font-semibold text-bleu sm:text-2xl">{cat}</h2>
+            <div className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
               {groupedPins[cat].map((pin) => (
                 <div
                   key={pin.id}
-                  className="border rounded-lg shadow bg-white p-4 flex flex-col gap-2"
+                  className="flex flex-col gap-3 rounded-lg border border-bleu/20 bg-white p-4 shadow-sm"
                 >
                   <img
                     src={pin.imageUrl}
                     alt={pin.title}
-                    className="rounded-lg w-full h-48 object-cover"
+                    className="h-40 w-full rounded-lg object-cover sm:h-48"
                   />
-                  <h3 className="text-lg font-bold">{pin.title}</h3>
-                  <p className="text-sm">{pin.description}</p>
-                  <p className="font-semibold text-bleu">{pin.price} €</p>
-                  <p className="font-semibold">Stock disponible : {pin.stock}</p>
+                  <h3 className="text-lg font-bold text-gray-900">{pin.title}</h3>
+                  <p className="text-sm text-gray-700 sm:text-base">{pin.description}</p>
+                  <p className="text-lg font-semibold text-bleu">{pin.price} €</p>
+                  <p className="text-sm font-semibold text-gray-900 sm:text-base">
+                    Stock disponible : {pin.stock}
+                  </p>
 
-                  <div className="flex flex-col gap-2 mt-2">
-                    <label className="text-sm flex items-center gap-2">
+                  <div className="mt-2 flex flex-col gap-2 text-sm text-gray-700 sm:text-base">
+                    <label className="flex flex-wrap items-center gap-2 text-sm font-medium text-gray-700">
                       Stock :
                       <input
                         type="number"
@@ -216,7 +219,7 @@ const AdminPins: React.FC = () => {
                             [pin.id]: e.target.value,
                           }))
                         }
-                        className="border rounded px-2 py-1 w-20"
+                        className="w-24 rounded border border-gray-300 px-2 py-1 text-base focus:outline-none focus:ring-2 focus:ring-blue-300"
                       />
                       <button
                         onClick={() =>
@@ -225,7 +228,7 @@ const AdminPins: React.FC = () => {
                             sanitizeStock(stockInputs[pin.id], pin.stock)
                           )
                         }
-                        className="ml-2 bg-bleu text-white px-3 py-1 rounded font-semibold hover:bg-bleu/80 transition-colors"
+                        className="ml-1 rounded bg-bleu px-3 py-1 text-sm font-semibold text-white transition-colors hover:bg-bleu/80"
                         disabled={
                           stockInputs[pin.id] === "" ||
                           sanitizeStock(stockInputs[pin.id], pin.stock) === pin.stock
@@ -243,7 +246,7 @@ const AdminPins: React.FC = () => {
                 (_, i) => (
                   <div
                     key={`empty-${i}`}
-                    className="invisible border rounded-lg p-4"
+                    className="invisible rounded-lg border p-4"
                   />
                 )
               )}
@@ -253,11 +256,11 @@ const AdminPins: React.FC = () => {
       </div>
 
       {/* Pagination */}
-      <div className="flex flex-wrap gap-2 mt-4 items-center justify-center">
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm sm:text-base">
         <button
           onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
           disabled={currentPage === 1}
-          className={`px-4 py-2 border rounded font-semibold transition-colors ${
+          className={`rounded border px-3 py-2 font-semibold transition-colors ${
             currentPage === 1
               ? "bg-gray-200 text-gray-500 cursor-not-allowed"
               : "bg-bleu text-white hover:bg-bleu/80"
@@ -266,7 +269,7 @@ const AdminPins: React.FC = () => {
           Précédent
         </button>
 
-        <span className="px-4 py-2 border rounded bg-gray-100 text-gray-700">
+        <span className="rounded border bg-gray-100 px-3 py-2 text-gray-700">
           {currentPage} / {totalPages}
         </span>
 
@@ -276,7 +279,7 @@ const AdminPins: React.FC = () => {
           max={totalPages}
           value={pageInput}
           onChange={(e) => setPageInput(e.target.value)}
-          className="border rounded px-3 py-2 w-20 text-center"
+          className="w-16 rounded border px-3 py-2 text-center focus:outline-none focus:ring-2 focus:ring-blue-400 sm:w-20"
         />
 
         <button
@@ -284,7 +287,7 @@ const AdminPins: React.FC = () => {
             if (isPageInputValid) setCurrentPage(parsedPageInput);
           }}
           disabled={!isPageInputValid}
-          className={`px-4 py-2 border rounded font-semibold transition-colors ${
+          className={`rounded border px-3 py-2 font-semibold transition-colors ${
             !isPageInputValid
               ? "bg-gray-200 text-gray-500 cursor-not-allowed"
               : "bg-bleu text-white hover:bg-bleu/80"
@@ -296,7 +299,7 @@ const AdminPins: React.FC = () => {
         <button
           onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
           disabled={currentPage === totalPages}
-          className={`px-4 py-2 border rounded font-semibold transition-colors ${
+          className={`rounded border px-3 py-2 font-semibold transition-colors ${
             currentPage === totalPages
               ? "bg-gray-200 text-gray-500 cursor-not-allowed"
               : "bg-bleu text-white hover:bg-bleu/80"

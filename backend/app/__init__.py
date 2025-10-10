@@ -11,6 +11,7 @@ from .routes_pins import bp_pins
 from .routes_pins_request import bp_requests
 from .categories import bp_categories
 from .pennes import bp_admin_penne, bp_user_penne
+from .committee import bp_committee
 
 def create_app():
     app = Flask(__name__)
@@ -81,5 +82,6 @@ def create_app():
     app.register_blueprint(bp_categories)
     app.register_blueprint(bp_admin_penne)
     app.register_blueprint(bp_user_penne)
+    app.register_blueprint(bp_committee)
 
     return app

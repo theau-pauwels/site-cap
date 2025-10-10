@@ -32,24 +32,25 @@ const RequestPasswordReset = () => {
   };
 
   return (
-    <div className="p-6 flex flex-col items-center gap-4">
-      <div className="bg-white shadow-lg rounded-xl p-8 max-w-md w-full">
-      <h1 className="text-2xl font-bold mb-4 text-bleu" >Réinitialiser votre mot de passe</h1>
-      {message && <p>{message}</p>}
+    <div className="flex flex-col items-center gap-4 px-4 py-6 sm:px-6">
+      <div className="w-full max-w-md rounded-xl bg-white px-5 py-6 shadow-lg sm:px-8">
+      <h1 className="mb-4 text-xl font-bold text-bleu sm:text-2xl">Réinitialiser votre mot de passe</h1>
+      {message && <p className="text-sm text-gray-700 sm:text-base">{message}</p>}
       {!message && (
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} className="flex flex-col gap-3">
           <input
             type="email"
             placeholder="Entrez votre email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
-            style={{ width: "100%", padding: "8px", marginBottom: "10px" }}
-            className="border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
-          <button type="submit" 
-          className="rounded-lg border-2 border-bleu bg-bleu px-4 py-2 text-white transition duration-150 hover:bg-blue-50 hover:text-bleu" 
-          disabled={loading} style={{ padding: "10px 20px" }}>
+          <button
+            type="submit"
+            className="rounded-lg border-2 border-bleu bg-bleu px-4 py-2 text-white transition duration-150 hover:bg-blue-50 hover:text-bleu disabled:opacity-50"
+            disabled={loading}
+          >
             {loading ? "Envoi..." : "Envoyer le lien de réinitialisation"}
           </button>
         </form>

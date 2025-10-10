@@ -34,7 +34,7 @@ def get_requests_admin():
 @bp_admin_penne.patch("/<int:req_id>")
 def update_status(req_id):
     data = request.json
-    if "status" not in data or data["status"] not in ["en attente", "traitée"]:
+    if "status" not in data or data["status"] not in ["en attente", "traitée", "refusée"]:
         return jsonify({"error": "Statut invalide"}), 400
 
     requests_list = read_penne_requests()

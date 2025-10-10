@@ -48,16 +48,17 @@ export default function AccountPage() {
     }
   };
 
-  if (!user) return <p className="text-gray-500">Chargement des informations...</p>;
+  if (!user)
+    return <p className="text-center text-sm text-gray-600 sm:text-base">Chargement des informations...</p>;
 
   return (
-    <div className="max-w-xl w-full">
-      <h1 className="text-3xl font-bold mb-6 text-bleu">Mon compte</h1>
+    <div className="w-full max-w-xl space-y-5">
+      <h1 className="text-2xl font-bold text-bleu sm:text-3xl">Mon compte</h1>
 
-      {error && <p className="text-red-500 mb-4">{error}</p>}
+      {error && <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-600 sm:text-base">{error}</p>}
 
       {editMode ? (
-        <form className="bg-gray-100 rounded-2xl shadow p-6 mb-6 space-y-4" onSubmit={handleSubmit}>
+        <form className="mb-6 space-y-4 rounded-2xl bg-gray-100 px-4 py-5 shadow sm:px-6" onSubmit={handleSubmit}>
           <div>
             <label className="font-semibold block mb-1">Nom</label>
             <input
@@ -65,7 +66,7 @@ export default function AccountPage() {
               name="nom"
               value={form.nom}
               onChange={handleChange}
-              className="w-full p-2 border rounded-lg"
+              className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-300"
             />
           </div>
           <div>
@@ -75,7 +76,7 @@ export default function AccountPage() {
               name="prenom"
               value={form.prenom}
               onChange={handleChange}
-              className="w-full p-2 border rounded-lg"
+              className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-300"
             />
           </div>
           <div>
@@ -85,28 +86,28 @@ export default function AccountPage() {
               name="email"
               value={form.email}
               onChange={handleChange}
-              className="w-full p-2 border rounded-lg"
+              className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-300"
             />
           </div>
-          <div className="flex gap-2">
-            <button type="submit" className="bg-bleu text-white px-4 py-2 rounded-lg shadow hover:bg-bleu/80 transition">
+          <div className="flex flex-wrap gap-2">
+            <button type="submit" className="rounded-lg bg-bleu px-4 py-2 text-white shadow transition hover:bg-bleu/80">
               Sauvegarder
             </button>
-            <button type="button" onClick={() => setEditMode(false)} className="px-4 py-2 border rounded-lg">
+            <button type="button" onClick={() => setEditMode(false)} className="rounded-lg border px-4 py-2">
               Annuler
             </button>
           </div>
         </form>
       ) : (
-        <div className="bg-gray-100 rounded-2xl shadow p-6 mb-6 space-y-2">
-          <p><span className="font-semibold">Nom :</span> {user.nom}</p>
-          <p><span className="font-semibold">Prénom :</span> {user.prenom}</p>
-          <p><span className="font-semibold">Identifiant :</span> {user.identifiant}</p>
-          <p><span className="font-semibold">Email :</span> {user.email}</p>
+        <div className="mb-6 space-y-2 rounded-2xl bg-gray-100 px-4 py-5 shadow sm:px-6">
+          <p className="text-sm text-gray-700 sm:text-base"><span className="font-semibold text-bleu">Nom :</span> {user.nom}</p>
+          <p className="text-sm text-gray-700 sm:text-base"><span className="font-semibold text-bleu">Prénom :</span> {user.prenom}</p>
+          <p className="text-sm text-gray-700 sm:text-base"><span className="font-semibold text-bleu">Identifiant :</span> {user.identifiant}</p>
+          <p className="text-sm text-gray-700 sm:text-base"><span className="font-semibold text-bleu">Email :</span> {user.email}</p>
 
           <button
             onClick={() => setEditMode(true)}
-            className="mt-4 bg-bleu text-white px-4 py-2 rounded-lg shadow hover:bg-bleu/80 transition"
+            className="mt-4 rounded-lg bg-bleu px-4 py-2 text-white shadow transition hover:bg-bleu/80"
           >
             Modifier
           </button>
@@ -114,8 +115,8 @@ export default function AccountPage() {
       )}
 
       <a
-        href="/password"
-        className="inline-block bg-bleu text-white px-4 py-2 rounded-lg shadow hover:bg-bleu/80 transition"
+        href="/app/password"
+        className="inline-block rounded-lg bg-bleu px-4 py-2 text-white shadow transition hover:bg-bleu/80"
       >
         Changer mon mot de passe
       </a>

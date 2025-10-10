@@ -16,6 +16,7 @@ interface Order {
   status: string;
   created_at: string;
   items: OrderItem[];
+  total_price?: number;
 }
 
 const Orders: React.FC = () => {
@@ -32,13 +33,21 @@ const Orders: React.FC = () => {
 
       const dataOrders: Order[] = await res.json();
       setOrders(
-        dataOrders.map((order) => ({
-          ...order,
-          items: order.items.map((item) => ({
+        dataOrders.map((order) => {
+          const itemsWithStock = order.items.map((item) => ({
             ...item,
             currentStock: item.currentStock ?? 0,
-          })),
-        }))
+          }));
+          const computedTotal = itemsWithStock.reduce(
+            (sum, item) => sum + item.price * item.quantity,
+            0,
+          );
+          return {
+            ...order,
+            items: itemsWithStock,
+            total_price: order.total_price ?? Number(computedTotal.toFixed(2)),
+          };
+        }),
       );
     } catch (err) {
       console.error(err);
@@ -74,18 +83,23 @@ const Orders: React.FC = () => {
       }
 
       setOrders((prev) =>
-        prev.map((o) =>
-          o.id === orderId
-            ? {
-                ...o,
-                status: payload.status,
-                items: payload.items.map((item: OrderItem) => ({
-                  ...item,
-                  currentStock: item.currentStock ?? 0,
-                })),
-              }
-            : o
-        )
+        prev.map((o) => {
+          if (o.id !== orderId) return o;
+          const updatedItems = payload.items.map((item: OrderItem) => ({
+            ...item,
+            currentStock: item.currentStock ?? 0,
+          }));
+          const recomputedTotal = updatedItems.reduce(
+            (sum, item) => sum + item.price * item.quantity,
+            0,
+          );
+          return {
+            ...o,
+            status: payload.status,
+            items: updatedItems,
+            total_price: payload.total_price ?? Number(recomputedTotal.toFixed(2)),
+          };
+        })
       );
     } catch (err) {
       console.error(err);
@@ -111,25 +125,31 @@ const Orders: React.FC = () => {
   };
 
   if (loading)
-    return <p className="text-center text-gray-500">Chargement des commandes...</p>;
+    return <p className="text-center text-sm text-gray-600 sm:text-base">Chargement des commandes…</p>;
 
   return (
-    <main className="p-4">
-      <h1 className="text-3xl font-bold text-bleu mb-4">Toutes les commandes</h1>
+    <main className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-4 py-5 sm:px-6">
+      <h1 className="text-2xl font-bold text-bleu sm:text-3xl">Toutes les commandes</h1>
       {orders.length === 0 ? (
-        <p className="text-gray-500 text-center">Aucune commande pour le moment.</p>
+        <p className="text-center text-sm text-gray-600 sm:text-base">Aucune commande pour le moment.</p>
       ) : (
         <ul className="space-y-4">
-          {orders.map(order => (
-            <li key={order.id} className="border rounded p-4 bg-white shadow">
-              <p><strong>Commande ID:</strong> {order.id}</p>
-              <p><strong>Utilisateur:</strong> {order.user_nom} {order.user_prenom}</p>
+          {orders.map(order => {
+            const totalAmount = order.total_price ?? order.items.reduce(
+              (sum, item) => sum + item.price * item.quantity,
+              0,
+            );
+
+            return (
+            <li key={order.id} className="space-y-2 rounded-lg border border-bleu/30 bg-white px-4 py-4 text-sm text-gray-700 shadow-sm sm:px-5 sm:text-base">
+              <p><strong className="text-bleu">Commande ID :</strong> {order.id}</p>
+              <p><strong className="text-bleu">Utilisateur :</strong> {order.user_nom} {order.user_prenom}</p>
               <p>
-                <strong>Status:</strong>
+                <strong className="text-bleu">Statut :</strong>
                 <select
                   value={order.status}
                   onChange={e => updateStatus(order.id, e.target.value)}
-                  className="ml-2 border rounded p-1"
+                  className="ml-2 rounded border px-2 py-1 text-sm sm:text-base"
                   disabled={updatingStatusId === order.id}
                 >
                   <option value="en attente">En attente</option>
@@ -138,9 +158,10 @@ const Orders: React.FC = () => {
                   <option value="annulée">Annulée</option>
                 </select>
               </p>
-              <p><strong>Date:</strong> {new Date(order.created_at).toLocaleString()}</p>
-              <p><strong>Articles:</strong></p>
-              <ul className="ml-4 list-disc">
+              <p><strong className="text-bleu">Date :</strong> {new Date(order.created_at).toLocaleString()}</p>
+              <p><strong className="text-bleu">Montant total :</strong> {totalAmount.toFixed(2)} €</p>
+              <p><strong className="text-bleu">Articles :</strong></p>
+              <ul className="ml-4 list-disc space-y-1 text-sm text-gray-600 sm:text-base">
                 {order.items.map((item, idx) => (
                   <li key={idx}>
                     {item.title} - {item.quantity} x {item.price} € (Stock actuel: {item.currentStock})
@@ -149,12 +170,13 @@ const Orders: React.FC = () => {
               </ul>
               <button
                 onClick={() => deleteOrder(order.id)}
-                className="mt-2 px-2 py-1 bg-red-500 text-white rounded hover:bg-red-600"
+                className="mt-2 rounded bg-red-500 px-3 py-1 text-sm text-white transition hover:bg-red-600"
               >
                 Supprimer la commande
               </button>
             </li>
-          ))}
+            );
+          })}
         </ul>
       )}
     </main>

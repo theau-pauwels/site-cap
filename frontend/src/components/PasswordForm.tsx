@@ -35,8 +35,8 @@ const PasswordForm: React.FC = () => {
   };
 
   return (
-    <div className="bg-white shadow-lg rounded-xl p-8 max-w-md w-full">
-      <h1 className="font-semibold text-2xl text-bleu bg-white mb-1">Changer mon mot de passe</h1>
+    <div className="w-full max-w-md rounded-xl bg-white px-5 py-6 shadow-lg sm:px-8">
+      <h1 className="mb-2 bg-white text-xl font-semibold text-bleu sm:text-2xl">Changer mon mot de passe</h1>
       <form onSubmit={handleSubmit} className="stack">
         <input
           name="old_password"

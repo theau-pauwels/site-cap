@@ -145,8 +145,8 @@ const MemberPins: React.FC = () => {
     parsedPageInput !== currentPage;
 
   return (
-    <div className="flex flex-col items-center gap-8 p-6">
-      <h1 className="text-3xl font-bold mb-4 text-bleu">Liste des articles</h1>
+    <div className="flex flex-col items-center gap-5 px-4 py-5 sm:gap-8 sm:px-6">
+      <h1 className="mb-2 text-2xl font-bold text-bleu sm:text-3xl">Liste des articles</h1>
 
       <input
         type="text"
@@ -156,7 +156,7 @@ const MemberPins: React.FC = () => {
           setCurrentPage(1); // reset pagination quand on fait une recherche
         }}
         placeholder="Rechercher un article..."
-        className="border p-2 rounded w-full max-w-md mb-4"
+        className="mb-3 w-full max-w-md rounded border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
       />
 
       {/* Select catégorie */}
@@ -166,7 +166,7 @@ const MemberPins: React.FC = () => {
           setCategorySearch(e.target.value);
           setCurrentPage(1); // reset page à 1 quand on filtre
         }}
-        className="border p-2 rounded w-full max-w-md mb-4"
+        className="mb-4 w-full max-w-md rounded border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
       >
         <option value="">Toutes les catégories</option>
         {allCategories.map((cat) => (
@@ -177,16 +177,16 @@ const MemberPins: React.FC = () => {
       </select>
 
       {/* Liste des pins */}
-      <div className="w-full flex flex-col gap-8">
+      <div className="flex w-full flex-col gap-6 sm:gap-8">
         {sortedCategories.map((cat) => (
           <div key={cat}>
-            <h2 className="text-2xl text-bleu font-semibold mb-4">{cat}</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 w-full">
+            <h2 className="mb-4 text-xl font-semibold text-bleu sm:text-2xl">{cat}</h2>
+            <div className="grid w-full grid-cols-1 gap-4 xs:grid-cols-2 sm:gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
               {groupedPins[cat].map((pin) => (
-                <div key={pin.id} className="border rounded-lg shadow bg-white p-4 flex flex-col gap-3">
-                  <img src={pin.imageUrl} alt={pin.title} className="rounded-lg w-full h-48 object-cover" />
-                  <h3 className="text-lg font-bold">{pin.title}</h3>
-                  <p className="text-sm text-gray-700 leading-relaxed">
+                <div key={pin.id} className="mx-auto flex max-w-[22rem] flex-col gap-3 rounded-lg border border-bleu/20 bg-white p-3 shadow-sm sm:mx-0 sm:max-w-none sm:p-4">
+                  <img src={pin.imageUrl} alt={pin.title} className="h-32 w-full rounded-lg object-cover sm:h-44 lg:h-48" />
+                  <h3 className="text-base font-semibold text-gray-900 sm:text-lg">{pin.title}</h3>
+                  <p className="text-sm leading-relaxed text-gray-700 sm:text-base">
                     {pin.description.split("\n").map((line, index) => (
                       <React.Fragment key={index}>
                         {line}
@@ -194,13 +194,13 @@ const MemberPins: React.FC = () => {
                       </React.Fragment>
                     ))}
                   </p>
-                  <p className="font-semibold text-bleu text-lg">{pin.price} €</p>
+                  <p className="text-base font-semibold text-bleu sm:text-lg">{pin.price} €</p>
 
-                  <div className="flex flex-col gap-2 pt-3 border-t border-gray-200">
-                    <p className="font-semibold">Stock disponible : {pin.stock}</p>
+                  <div className="flex flex-col gap-2 border-t border-gray-200 pt-3 text-sm text-gray-700 sm:text-base">
+                    <p className="font-semibold text-gray-900">Stock disponible : {pin.stock}</p>
                     {isAuthenticated ? (
                       <>
-                        <label className="text-sm font-medium" htmlFor={`qty-${pin.id}`}>
+                        <label className="text-sm font-medium text-gray-700" htmlFor={`qty-${pin.id}`}>
                           Quantité
                         </label>
                         <input
@@ -214,7 +214,7 @@ const MemberPins: React.FC = () => {
                               [pin.id]: e.target.value,
                             }))
                           }
-                          className="border p-2 rounded w-full"
+                          className="w-full rounded border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-300"
                           placeholder="0"
                         />
                         <button
@@ -222,7 +222,7 @@ const MemberPins: React.FC = () => {
                             const qty = Number(quantities[pin.id]);
                             if (qty >= 1) addToCart(pin, qty);
                           }}
-                          className="bg-green-500 text-white px-3 py-2 rounded hover:bg-green-600 w-full font-semibold"
+                          className="w-full rounded bg-green-500 px-3 py-2 text-sm font-semibold text-white transition hover:bg-green-600"
                           disabled={
                             quantities[pin.id] === "" ||
                             Number(quantities[pin.id]) < 1
@@ -232,11 +232,11 @@ const MemberPins: React.FC = () => {
                         </button>
                       </>
                     ) : isAuthenticated === false ? (
-                      <p className="text-sm text-gray-500 italic">
+                      <p className="text-sm italic text-gray-500 sm:text-base">
                         Connecte-toi pour ajouter cet article au panier.
                       </p>
                     ) : (
-                      <p className="text-sm text-gray-500">Vérification en cours…</p>
+                      <p className="text-sm text-gray-500 sm:text-base">Vérification en cours…</p>
                     )}
                   </div>
                 </div>
@@ -247,30 +247,47 @@ const MemberPins: React.FC = () => {
       </div>
 
       {/* Pagination */}
-      <div className="flex flex-wrap gap-2 mt-4 items-center justify-center">
+      <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-sm sm:text-base">
         <button
           onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
           disabled={currentPage === 1}
-          className={`px-4 py-2 border rounded font-semibold transition-colors ${
+          aria-label="Page précédente"
+          title="Page précédente"
+          className={`flex h-10 w-10 items-center justify-center rounded-full border-2 text-lg font-semibold transition-colors duration-150 ${
             currentPage === 1
-              ? "bg-gray-200 text-gray-500 cursor-not-allowed"
-              : "bg-bleu text-white hover:bg-bleu/80"
+              ? "cursor-not-allowed border-gray-200 bg-gray-100 text-gray-400"
+              : "border-bleu text-bleu hover:bg-bleu hover:text-white"
           }`}
         >
-          Précédent
+          {"\u2190"}
         </button>
 
-        <span className="px-4 py-2 border rounded bg-gray-100 text-gray-700">
+        <span className="rounded-full border-2 border-bleu/40 bg-bleu/5 px-4 py-2 font-semibold text-bleu">
           {currentPage} / {totalPages}
         </span>
 
+        <button
+          onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+          disabled={currentPage === totalPages}
+          aria-label="Page suivante"
+          title="Page suivante"
+          className={`flex h-10 w-10 items-center justify-center rounded-full border-2 text-lg font-semibold transition-colors duration-150 ${
+            currentPage === totalPages
+              ? "cursor-not-allowed border-gray-200 bg-gray-100 text-gray-400"
+              : "border-bleu text-bleu hover:bg-bleu hover:text-white"
+          }`}
+        >
+          {"\u2192"}
+        </button>
+        </div>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-sm sm:text-base">
         <input
           type="number"
           min={1}
           max={totalPages}
           value={pageInput}
           onChange={(e) => setPageInput(e.target.value)}
-          className="border rounded px-3 py-2 w-20 text-center"
+          className="h-10 w-16 rounded-full border-2 border-gray-200 px-3 text-center font-semibold text-gray-700 focus:border-bleu focus:outline-none focus:ring-2 focus:ring-bleu/40 sm:w-20"
         />
 
         <button
@@ -278,26 +295,15 @@ const MemberPins: React.FC = () => {
             if (isPageInputValid) setCurrentPage(parsedPageInput);
           }}
           disabled={!isPageInputValid}
-          className={`px-4 py-2 border rounded font-semibold transition-colors ${
+          className={`rounded-full border-2 px-4 py-2 font-semibold transition-colors duration-150 ${
             !isPageInputValid
-              ? "bg-gray-200 text-gray-500 cursor-not-allowed"
-              : "bg-bleu text-white hover:bg-bleu/80"
+              ? "cursor-not-allowed border-gray-200 bg-gray-100 text-gray-400"
+              : "border-bleu bg-bleu text-white hover:bg-bleu/90"
           }`}
         >
           Valider
         </button>
 
-        <button
-          onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-          disabled={currentPage === totalPages}
-          className={`px-4 py-2 border rounded font-semibold transition-colors ${
-            currentPage === totalPages
-              ? "bg-gray-200 text-gray-500 cursor-not-allowed"
-              : "bg-bleu text-white hover:bg-bleu/80"
-          }`}
-        >
-          Suivant
-        </button>
       </div>
     </div>
   );

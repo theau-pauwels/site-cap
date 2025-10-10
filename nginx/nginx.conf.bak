@@ -10,7 +10,7 @@ http {
 
   server {
     listen 80;
-    server_name carte-fede-test.magellan.fpms.ac.be;
+    server_name cap.fede.fpms.ac.be;
 
     # Passe les infos de proxy au backend
     proxy_set_header Host $host;

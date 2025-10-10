@@ -2,6 +2,8 @@ from flask import Blueprint, request, jsonify
 from flask_login import login_required, current_user
 from werkzeug.security import generate_password_hash
 from sqlalchemy.orm import joinedload
+from zoneinfo import ZoneInfo
+from datetime import timezone
 from .models import db, User, Role, Membership, Order, OrderItem
 import re
 import json
@@ -14,6 +16,8 @@ bp_admin = Blueprint("admin", __name__)
 bp_orders = Blueprint("orders", __name__)
 bp_admin_orders = Blueprint("admin_orders", __name__)
 
+
+BRUSSELS_TZ = ZoneInfo("Europe/Brussels")
 
 
 def read_pins():
@@ -38,6 +42,14 @@ def update_pin_stock(pin_id, delta):
 
 
 # -------------------- Helpers --------------------
+def to_brussels_iso(dt):
+    if not dt:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(BRUSSELS_TZ).isoformat()
+
+
 def is_admin():
     return current_user.is_authenticated and current_user.role == Role.ADMIN
 
@@ -214,14 +226,16 @@ def list_orders():
                 "pin_id": i.pin_id,
                 "currentStock": int(pin.get("stock", 0)) if pin else 0
             })
+        total_price = round(sum(float(it["price"]) * int(it["quantity"]) for it in items), 2)
         data.append({
             "id": o.id,
             "user_id": o.user_id,
             "user_nom": o.user.nom,
             "user_prenom": o.user.prenom,
             "status": o.status,
-            "created_at": o.created_at.isoformat(),
-            "items": items
+            "created_at": to_brussels_iso(o.created_at),
+            "items": items,
+            "total_price": total_price
         })
 
     return jsonify(data)
@@ -374,11 +388,13 @@ def list_user_orders():
     orders = Order.query.filter_by(user_id=current_user.id).order_by(Order.created_at.desc()).all()
     data = []
     for o in orders:
+        total_price = round(sum((item.price or 0) * (item.quantity or 0) for item in o.items), 2)
         data.append({
             "id": o.id,
             "status": o.status,
-            "created_at": o.created_at.isoformat(),
-            "items": [{"title": i.title, "price": i.price, "quantity": i.quantity} for i in o.items]
+            "created_at": to_brussels_iso(o.created_at),
+            "items": [{"title": i.title, "price": i.price, "quantity": i.quantity} for i in o.items],
+            "total_price": total_price
         })
     return jsonify(data)
 

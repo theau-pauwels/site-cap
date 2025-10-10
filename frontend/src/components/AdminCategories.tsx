@@ -31,34 +31,34 @@ const AdminCategories = () => {
   };
 
   return (
-      <div className="p-4 border rounded shadow bg-white max-w-md mx-auto">
-      <h2 className="text-xl font-bold text-bleu mb-2">Gérer les catégories</h2>
+      <div className="mx-auto w-full max-w-md rounded border border-bleu/30 bg-white px-4 py-5 shadow-sm sm:px-6">
+      <h2 className="mb-3 text-lg font-bold text-bleu sm:text-xl">Gérer les catégories</h2>
 
       {/* Ajouter une nouvelle catégorie */}
-      <div className="flex gap-2 mb-4">
+      <div className="mb-4 flex flex-col gap-2 sm:flex-row">
         <input
           value={newCat}
           onChange={(e) => setNewCat(e.target.value)}
           placeholder="Nouvelle catégorie"
-          className="border p-2 rounded flex-1"
+          className="flex-1 rounded border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-300"
         />
         <button
           onClick={addCategory}
-          className="bg-bleu text-white px-3 py-1 rounded"
+          className="rounded bg-bleu px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-600"
         >
           Ajouter
         </button>
       </div>
 
       {/* Liste des catégories existantes */}
-        <ul className="space-y-1">
+        <ul className="space-y-2 text-sm text-gray-700 sm:text-base">
         {categories.map((cat) => (
-            <li key={cat} className="flex justify-between items-center">
+            <li key={cat} className="flex items-center justify-between gap-3 rounded border border-transparent px-2 py-2 hover:border-bleu/40">
             {cat}
             {cat !== "Autre" && (
                 <button
                 onClick={() => deleteCategory(cat)}
-                className="bg-red-500 text-white px-2 py-1 rounded"
+                className="rounded bg-red-500 px-3 py-1 text-sm text-white transition hover:bg-red-600"
                 >
                 Supprimer
                 </button>

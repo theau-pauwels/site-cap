@@ -50,11 +50,11 @@ const ResetPassword: React.FC = () => {
   };
 
   return (
-    <div className="p-6 flex flex-col items-center gap-4">
-      <div className="bg-white shadow-lg rounded-xl p-8 max-w-md w-full">
-        <h1 className="text-2xl font-bold mb-4 text-bleu">Réinitialisation du mot de passe</h1>
+    <div className="flex flex-col items-center gap-4 px-4 py-6 sm:px-6">
+      <div className="w-full max-w-md rounded-xl bg-white px-5 py-6 shadow-lg sm:px-8">
+        <h1 className="mb-4 text-xl font-bold text-bleu sm:text-2xl">Réinitialisation du mot de passe</h1>
         {message && (
-          <div className="mb-4 p-3 text-sm rounded bg-gray-200 text-gray-800">
+          <div className="mb-4 rounded border border-bleu/30 bg-blue-50 px-3 py-2 text-sm text-gray-800 sm:text-base">
             {message}
           </div>
         )}
@@ -66,7 +66,7 @@ const ResetPassword: React.FC = () => {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-3 py-2 border rounded-lg focus:ring focus:ring-blue-300"
+                className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-300"
                 required
               />
             </div>
@@ -76,14 +76,14 @@ const ResetPassword: React.FC = () => {
                 type="password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                className="w-full px-3 py-2 border rounded-lg focus:ring focus:ring-blue-300"
+                className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-300"
                 required
               />
             </div>
             <button
               type="submit"
               disabled={loading}
-              className="rounded-lg border-2 border-bleu bg-bleu px-4 py-2 text-white transition duration-150 hover:bg-blue-50 hover:text-bleu" 
+              className="rounded-lg border-2 border-bleu bg-bleu px-4 py-2 text-white transition duration-150 hover:bg-blue-50 hover:text-bleu disabled:opacity-50"
             >
               {loading ? "En cours..." : "Réinitialiser"}
             </button>

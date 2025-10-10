@@ -61,70 +61,79 @@ export default function AdminUsersTable() {
     await fetchUsers();
   };
 
-  if (loading) return <p>Chargement...</p>;
+  if (loading)
+    return <p className="text-center text-sm text-gray-600 sm:text-base">Chargement…</p>;
 
   return (
-    <table className="w-full border-collapse border">
+    <div className="w-full overflow-x-auto rounded-lg border border-bleu/30 bg-white shadow-sm">
+    <table className="min-w-full divide-y divide-gray-200 text-sm sm:text-base">
       <thead>
-        <tr>
-          <th className="border px-2 py-1">Nom</th>
-          <th className="border px-2 py-1">Prénom</th>
-          <th className="border px-2 py-1">Identifiant</th>
-          <th className="border px-2 py-1">Rôle</th>
-          <th className="border px-2 py-1">Actions</th>
+        <tr className="bg-bleu/10 text-left text-xs font-semibold uppercase tracking-wide text-gray-700 sm:text-sm">
+          <th className="px-4 py-3">Nom</th>
+          <th className="px-4 py-3">Prénom</th>
+          <th className="px-4 py-3">Identifiant</th>
+          <th className="px-4 py-3">Rôle</th>
+          <th className="px-4 py-3">Actions</th>
         </tr>
       </thead>
-      <tbody>
+      <tbody className="divide-y divide-gray-100">
         {users.map(u => (
-          <tr key={u.id}>
-            <td className="border px-2 py-1">
+          <tr key={u.id} className="bg-white hover:bg-blue-50/40">
+            <td className="px-4 py-3">
               {editingUserId === u.id ? (
                 <input
                   value={editValues.nom}
                   onChange={e => setEditValues(prev => ({ ...prev, nom: e.target.value }))}
-                  className="border p-1 rounded"
+                  className="w-full rounded border border-gray-300 px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-300"
                 />
               ) : u.nom}
             </td>
-            <td className="border px-2 py-1">
+            <td className="px-4 py-3">
               {editingUserId === u.id ? (
                 <input
                   value={editValues.prenom}
                   onChange={e => setEditValues(prev => ({ ...prev, prenom: e.target.value }))}
-                  className="border p-1 rounded"
+                  className="w-full rounded border border-gray-300 px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-300"
                 />
               ) : u.prenom}
             </td>
-            <td className="border px-2 py-1">
+            <td className="px-4 py-3">
               {editingUserId === u.id ? (
                 <input
                   value={editValues.identifiant}
                   onChange={e => setEditValues(prev => ({ ...prev, identifiant: e.target.value }))}
-                  className="border p-1 rounded"
+                  className="w-full rounded border border-gray-300 px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-300"
                 />
               ) : u.identifiant ?? ""}
             </td>
-            <td className="border px-2 py-1">
-              <select value={u.role} onChange={e=>changeRole(u.id,e.target.value)}>
+            <td className="px-4 py-3">
+              <select
+                value={u.role}
+                onChange={e=>changeRole(u.id,e.target.value)}
+                className="rounded border border-gray-300 px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-300"
+              >
                 {ROLE_OPTIONS.map(r=><option key={r} value={r}>{r}</option>)}
               </select>
             </td>
-            <td className="border px-2 py-1 flex gap-1">
+            <td className="px-4 py-3">
+              <div className="flex flex-wrap gap-2">
               {editingUserId === u.id ? (
                 <>
-                  <button onClick={()=>saveUser(u.id)} className="bg-green-600 text-white px-2 py-1 rounded hover:bg-green-700">💾</button>
-                  <button onClick={()=>setEditingUserId(null)} className="bg-gray-400 text-white px-2 py-1 rounded hover:bg-gray-500">✖</button>
+                  <button onClick={()=>saveUser(u.id)} className="rounded bg-green-600 px-3 py-1 text-white transition hover:bg-green-700">💾</button>
+                  <button onClick={()=>setEditingUserId(null)} className="rounded bg-gray-400 px-3 py-1 text-white transition hover:bg-gray-500">✖</button>
                 </>
               ) : (
                 <>
-                  <button onClick={()=>{setEditingUserId(u.id); setEditValues({nom:u.nom, prenom:u.prenom, identifiant:u.identifiant ?? ""})}} className="bg-yellow-500 px-2 py-1 rounded hover:bg-yellow-600">✏️</button>
-                  <button onClick={()=>deleteUser(u.id)} className="bg-red-600 text-white px-2 py-1 rounded hover:bg-red-700">🗑</button>
+                  <button onClick={()=>{setEditingUserId(u.id); setEditValues({nom:u.nom, prenom:u.prenom, identifiant:u.identifiant ?? ""})}} className="rounded bg-yellow-500 px-3 py-1 text-white transition hover:bg-yellow-600">✏️</button>
+                  <button onClick={()=>deleteUser(u.id)} className="rounded bg-red-600 px-3 py-1 text-white transition hover:bg-red-700">🗑</button>
                 </>
               )}
+              </div>
             </td>
           </tr>
         ))}
       </tbody>
     </table>
+    </div>
   );
 }

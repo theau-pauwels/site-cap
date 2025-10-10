@@ -8,7 +8,7 @@ interface PenneRequest {
   liseré: string;
   broderie: string;
   tourDeTete: string;
-  status: "en attente" | "traitée";
+  status: "en attente" | "traitée" | "refusée";
 }
 
 const AdminPenneRequests: React.FC = () => {
@@ -29,7 +29,7 @@ const AdminPenneRequests: React.FC = () => {
     }
   };
 
-  const updateStatus = async (id: string, status: "en attente" | "traitée") => {
+  const updateStatus = async (id: string, status: "en attente" | "traitée" | "refusée") => {
     try {
       const res = await fetch(`/api/admin/penne-requests/${id}`, {
         method: "PATCH",
@@ -60,51 +60,52 @@ const AdminPenneRequests: React.FC = () => {
     fetchRequests();
   }, []);
 
-  if (loading) return <p className="text-center text-gray-500">Chargement des demandes...</p>;
+  if (loading)
+    return <p className="text-center text-sm text-gray-600 sm:text-base">Chargement des demandes…</p>;
 
   return (
-    <main className="p-4">
-      <h1 className="text-3xl font-bold text-bleu mb-6">Demandes de Penne</h1>
+    <main className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-4 py-5 sm:px-6">
+      <h1 className="text-2xl font-bold text-bleu sm:text-3xl">Demandes de Penne</h1>
       {requests.length === 0 ? (
-        <p className="text-gray-500 text-center">Aucune demande de penne pour le moment.</p>
+        <p className="text-center text-sm text-gray-600 sm:text-base">Aucune demande de penne pour le moment.</p>
       ) : (
       <ul className="space-y-4">
         {requests.map((req) => (
-          <li key={req.id} className="border rounded-lg shadow bg-white p-4 flex flex-col gap-2">
+          <li key={req.id} className="flex flex-col gap-2 rounded-lg border border-bleu/30 bg-white px-4 py-4 text-sm text-gray-700 shadow-sm sm:px-5 sm:text-base">
             <p>
-              <span className="font-semibold text-bleu">Utilisateur:</span> {req.user_nom}{" "}
+              <span className="font-semibold text-bleu">Utilisateur :</span> {req.user_nom}{" "}
               {req.user_prenom}
             </p>
             <p>
-              <span className="font-semibold text-bleu">Couleur:</span> {req.couleur}
+              <span className="font-semibold text-bleu">Couleur :</span> {req.couleur}
             </p>
             <p>
-              <span className="font-semibold text-bleu">Liseré:</span> {req["liseré"]}
+              <span className="font-semibold text-bleu">Liseré :</span> {req["liseré"]}
             </p>
             <p>
-              <span className="font-semibold text-bleu">Broderie:</span> {req.broderie}
+              <span className="font-semibold text-bleu">Broderie :</span> {req.broderie}
             </p>
             <p>
-              <span className="font-semibold text-bleu">Tour de tête:</span> {req.tourDeTete}
+              <span className="font-semibold text-bleu">Tour de tête :</span> {req.tourDeTete}
             </p>
             <p>
-              <span className="font-semibold text-bleu">Statut:</span>
+              <span className="font-semibold text-bleu">Statut :</span>
               <select
                 value={req.status}
                 onChange={(e) =>
-                  updateStatus(req.id, e.target.value as "en attente" | "traitée")
+                  updateStatus(req.id, e.target.value as "en attente" | "traitée" | "refusée")
                 }
-                className="ml-2 border rounded p-1"
+                className="ml-2 rounded border border-gray-300 px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-300"
               >
                 <option value="en attente">En attente</option>
                 <option value="traitée">Traitée</option>
-                <option value="traitée">Refusée</option>
+                <option value="refusée">Refusée</option>
               </select>
             </p>
-            <div className="flex gap-2 mt-2">
+            <div className="mt-3 flex flex-wrap gap-2">
               <button
                 onClick={() => deleteRequest(req.id)}
-                className="px-3 py-1 bg-red-500 text-white rounded hover:bg-red-600"
+                className="rounded bg-red-500 px-3 py-1 text-sm text-white transition hover:bg-red-600"
               >
                 Supprimer la demande
               </button>

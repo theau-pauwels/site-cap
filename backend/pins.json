@@ -104,7 +104,7 @@
     "price": "1.80",
     "description": "Lettre",
     "imageUrl": "/uploads/1758307781-BPLB.JPG",
-    "stock": 33,
+    "stock": 31,
     "category": "Lettres"
   },
   {
@@ -140,7 +140,7 @@
     "price": "1.80",
     "description": "Lettre",
     "imageUrl": "/uploads/1758307904-BPLF.JPG",
-    "stock": 216,
+    "stock": 214,
     "category": "Lettres"
   },
   {
@@ -203,7 +203,7 @@
     "price": "1.80",
     "description": "Lettre",
     "imageUrl": "/uploads/1758308077-BPLM.JPG",
-    "stock": 280,
+    "stock": 279,
     "category": "Lettres"
   },
   {
@@ -230,7 +230,7 @@
     "price": "1.80",
     "description": "Lettre",
     "imageUrl": "/uploads/1758308117-BPLP.JPG",
-    "stock": 182,
+    "stock": 181,
     "category": "Lettres"
   },
   {
@@ -239,7 +239,7 @@
     "price": "1.80",
     "description": "Lettre",
     "imageUrl": "/uploads/1758308132-BPLQ.JPG",
-    "stock": 29,
+    "stock": 28,
     "category": "Lettres"
   },
   {
@@ -257,7 +257,7 @@
     "price": "1.80",
     "description": "Lettre",
     "imageUrl": "/uploads/1758308161-BPLS.JPG",
-    "stock": 150,
+    "stock": 149,
     "category": "Lettres"
   },
   {
@@ -338,7 +338,7 @@
     "price": "3.50",
     "description": "Poste de présidente dans un comité d'un cercle",
     "imageUrl": "/uploads/1758308685-fac01f-2-big.jpg",
-    "stock": 9,
+    "stock": 8,
     "category": "Postes"
   },
   {
@@ -392,7 +392,7 @@
     "price": "1.90",
     "description": "Poste de président(e) dans un comité d'un cercle",
     "imageUrl": "/uploads/1758309298-BPI36.JPG",
-    "stock": 3,
+    "stock": 1,
     "category": "Postes"
   },
   {
@@ -428,7 +428,7 @@
     "price": "2.10",
     "description": "Poste de trésorier(e) dans un comité d'un cercle",
     "imageUrl": "/uploads/1758309402-BPI39.jpg",
-    "stock": 6,
+    "stock": 3,
     "category": "Postes"
   },
   {
@@ -464,7 +464,7 @@
     "price": "2.40",
     "description": "Rôle de flic en bleusaille",
     "imageUrl": "/uploads/1758309587-BPI77-big.png",
-    "stock": 7,
+    "stock": 6,
     "category": "Postes"
   },
   {
@@ -482,7 +482,7 @@
     "price": "3.00",
     "description": "Comité du cercle des Sports\r\nEtudes sportives",
     "imageUrl": "/uploads/1758309957-bpi06-big.jpg",
-    "stock": 1,
+    "stock": 5,
     "category": "Cercles"
   },
   {
@@ -707,7 +707,7 @@
     "price": "2.10",
     "description": "Humanités en sciences fortes",
     "imageUrl": "/uploads/1758312418-BPI44.jpg",
-    "stock": 4,
+    "stock": 3,
     "category": "Etudes"
   },
   {
@@ -725,7 +725,7 @@
     "price": "1.80",
     "description": "Etudes en ingénieur civil",
     "imageUrl": "/uploads/1758312519-bpi121.jpg",
-    "stock": 146,
+    "stock": 142,
     "category": "Etudes"
   },
   {
@@ -752,7 +752,7 @@
     "price": "2.10",
     "description": "Humanités en mathématiques fortes",
     "imageUrl": "/uploads/1758312604-BPI86.jpg",
-    "stock": 9,
+    "stock": 8,
     "category": "Etudes"
   },
   {
@@ -806,7 +806,7 @@
     "price": "1.90",
     "description": "Année réussie",
     "imageUrl": "/uploads/1758313469-bpi47p.jpg",
-    "stock": 99,
+    "stock": 88,
     "category": "Lien avec les études"
   },
   {
@@ -815,7 +815,7 @@
     "price": "1.90",
     "description": "Année bissée",
     "imageUrl": "/uploads/1758313505-BPI46P-big.jpg",
-    "stock": 82,
+    "stock": 78,
     "category": "Lien avec les études"
   },
   {
@@ -824,7 +824,7 @@
     "price": "1.90",
     "description": "Année réussie",
     "imageUrl": "/uploads/1758383473-bpi47-big.png",
-    "stock": 0,
+    "stock": 96,
     "category": "Lien avec les études"
   },
   {
@@ -833,7 +833,7 @@
     "price": "1.90",
     "description": "Année bissée",
     "imageUrl": "/uploads/1758385096-etoile-argent-bpi134-big.jpg",
-    "stock": 21,
+    "stock": 19,
     "category": "Lien avec les études"
   },
   {
@@ -860,7 +860,7 @@
     "price": "2.10",
     "description": "Hâtif dans les études",
     "imageUrl": "/uploads/1758385468-BPI81-big.png",
-    "stock": 11,
+    "stock": 9,
     "category": "Lien avec les études"
   },
   {
@@ -914,7 +914,7 @@
     "price": "1.90",
     "description": "Droitier",
     "imageUrl": "/uploads/1758385591-tete-de-buffle-bpi129-big.jpg",
-    "stock": 31,
+    "stock": 30,
     "category": "Insignes bibitifs"
   },
   {
@@ -932,7 +932,7 @@
     "price": "1.80",
     "description": "Rapide en affond",
     "imageUrl": "/uploads/1758385644-BPI55.JPG",
-    "stock": 13,
+    "stock": 12,
     "category": "Insignes bibitifs"
   },
   {
@@ -1040,7 +1040,7 @@
     "price": "2.20",
     "description": "Nuit blanche pour motif associatif",
     "imageUrl": "/uploads/1758387815-BPI25.jpg",
-    "stock": 5,
+    "stock": 4,
     "category": "Comportement"
   },
   {
@@ -1094,7 +1094,7 @@
     "price": "1.80",
     "description": "Bon vivant",
     "imageUrl": "/uploads/1758388365-BPI61.JPG",
-    "stock": 6,
+    "stock": 5,
     "category": "Comportement"
   },
   {
@@ -1211,7 +1211,7 @@
     "price": "4.00",
     "description": "Originaire du Borinage",
     "imageUrl": "/uploads/1758390647-bb08-big.jpg",
-    "stock": 36,
+    "stock": 35,
     "category": "Régions"
   },
   {
@@ -1220,7 +1220,7 @@
     "price": "4.00",
     "description": "Originaire de Charleroi et alentours",
     "imageUrl": "/uploads/1758390679-IMGP1759-copie.jpg",
-    "stock": 24,
+    "stock": 23,
     "category": "Régions"
   },
   {
@@ -1319,7 +1319,7 @@
     "price": "2.00",
     "description": "Montois",
     "imageUrl": "/uploads/1758391074-BPI98.JPG",
-    "stock": 49,
+    "stock": 48,
     "category": "Régions"
   },
   {
@@ -1328,7 +1328,7 @@
     "price": "2.70",
     "description": "Originaire de Tournai et alentours",
     "imageUrl": "/uploads/1758391095-bpi58.jpg",
-    "stock": 35,
+    "stock": 31,
     "category": "Régions"
   },
   {
@@ -1580,7 +1580,7 @@
     "price": "3.10",
     "description": "Originaire de Mouscron et alentours",
     "imageUrl": "/uploads/1758401406-hurlu.jpg",
-    "stock": 9,
+    "stock": 6,
     "category": "Régions"
   },
   {
@@ -1616,7 +1616,7 @@
     "price": "2.10",
     "description": "Deuxième session totalement réussie",
     "imageUrl": "/uploads/1758401580-t-2.jpg",
-    "stock": 12,
+    "stock": 9,
     "category": "Lien avec les études"
   },
   {
@@ -1634,7 +1634,7 @@
     "price": "1.80",
     "description": "Joueur",
     "imageUrl": "/uploads/1758402824-BPI38.JPG",
-    "stock": 10,
+    "stock": 9,
     "category": "Comportement"
   },
   {
@@ -1670,7 +1670,7 @@
     "price": "1.80",
     "description": "Symbole de l'amitié",
     "imageUrl": "/uploads/1758402174-BPI71.JPG",
-    "stock": 68,
+    "stock": 53,
     "category": "Passions"
   },
   {
@@ -1775,37 +1775,46 @@
   {
     "id": 1759475787,
     "title": "Tablier de Chimie",
-    "price": "17",
+    "price": "20.00",
     "description": "Taille S",
     "imageUrl": "/uploads/1759475787-julien-blouse-labo-pour-jeune-etudiant.jpg",
-    "stock": 0,
-    "category": "Autre"
+    "stock": 6,
+    "category": "Tabliers"
   },
   {
     "id": 1759475834,
     "title": "Tablier de Chimie",
-    "price": "17",
+    "price": "20.00",
     "description": "Taille M",
     "imageUrl": "/uploads/1759475834-julien-blouse-labo-pour-jeune-etudiant.jpg",
-    "stock": 0,
-    "category": "Autre"
+    "stock": 7,
+    "category": "Tabliers"
   },
   {
     "id": 1759475856,
     "title": "Tablier de Chimie",
-    "price": "17",
+    "price": "20.00",
     "description": "Taille L",
     "imageUrl": "/uploads/1759475856-julien-blouse-labo-pour-jeune-etudiant.jpg",
-    "stock": 0,
-    "category": "Autre"
+    "stock": 5,
+    "category": "Tabliers"
   },
   {
     "id": 1759475878,
     "title": "Tablier de Chimie",
-    "price": "17",
+    "price": "20.00",
     "description": "Taille XL",
     "imageUrl": "/uploads/1759475878-julien-blouse-labo-pour-jeune-etudiant.jpg",
-    "stock": 0,
-    "category": "Autre"
+    "stock": 1,
+    "category": "Tabliers"
+  },
+  {
+    "id": 1759529934,
+    "title": "Tablar",
+    "price": "13.00",
+    "description": "Tablier d'occasion toutes tailles confondues",
+    "imageUrl": "/uploads/1759529934-baxter-tablier-laboratoire-enfant.jpg.png",
+    "stock": 6,
+    "category": "Tabliers"
   }
 ]

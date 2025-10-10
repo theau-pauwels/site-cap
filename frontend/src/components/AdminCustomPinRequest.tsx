@@ -7,7 +7,9 @@ type Request = {
   notes: string;
   logoUrl: string;
   status: string; // ex: "en attente" | "validée" | "refusée"
-  user_email?: string; // optionnel si tu stockes qui a fait la demande
+  user_nom?: string;
+  user_prenom?: string;
+  user_email?: string;
   created_at: string;
 };
 
@@ -16,6 +18,13 @@ const API_URL = `${API_BASE}/api/pins/requests`;
 
 const AdminCustomPinRequests: React.FC = () => {
   const [requests, setRequests] = useState<Request[]>([]);
+
+  const formatUserName = (req: Request) => {
+    const fullName = `${req.user_prenom ?? ""} ${req.user_nom ?? ""}`.trim();
+    if (fullName) return fullName;
+    if (req.user_email) return req.user_email;
+    return "Utilisateur inconnu";
+  };
 
   const fetchRequests = async () => {
     try {
@@ -60,59 +69,62 @@ const AdminCustomPinRequests: React.FC = () => {
   };
 
   return (
-    <main className="p-4">
-      <h1 className="text-3xl font-bold text-bleu mb-4">Demandes de Pins personnalisés</h1>
-
-            {requests.length === 0 ? (
-        <p className="text-gray-500 text-center">Aucune demande de penne pour le moment.</p>
+    <main className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-4 py-5 sm:px-6">
+      <h1 className="text-2xl font-bold text-bleu sm:text-3xl">Demandes de Pins personnalisés</h1>
+      {requests.length === 0 ? (
+        <p className="text-center text-sm text-gray-600 sm:text-base">Aucune demande de penne pour le moment.</p>
       ) : (
-      <ul className="space-y-4">
-        {requests.map((req) => (
-          <li key={req.id} className="border rounded p-4 bg-white shadow">
-            <p><strong>Titre :</strong> {req.title}</p>
-            <p><strong>Quantité :</strong> {req.quantity}</p>
-            <p><strong>Notes :</strong> {req.notes || "—"}</p>
-            <p><strong>Date :</strong> {new Date(req.created_at).toLocaleString()}</p>
-            {req.user_email && <p><strong>Utilisateur :</strong> {req.user_email}</p>}
+        <ul className="space-y-4">
+          {requests.map((req) => (
+            <li
+              key={req.id}
+              className="space-y-2 rounded-lg border border-bleu/30 bg-white px-4 py-4 text-sm text-gray-700 shadow-sm sm:px-5 sm:text-base"
+            >
+              <p><strong className="text-bleu">Titre :</strong> {req.title}</p>
+              <p><strong className="text-bleu">Quantité :</strong> {req.quantity}</p>
+              <p><strong className="text-bleu">Notes :</strong> {req.notes || "—"}</p>
+              <p><strong className="text-bleu">Date :</strong> {new Date(req.created_at).toLocaleString()}</p>
+              <p><strong className="text-bleu">Utilisateur :</strong> {formatUserName(req)}</p>
               <img
                 src={req.logoUrl}
                 alt="logo"
-                className="w-32 h-32 object-contain border"
+                className="h-28 w-28 rounded border object-contain sm:h-32 sm:w-32"
               />
-              <br />
-              <a
-                href={req.logoUrl}
-                download
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-lg border-2 bleu bleu px-4 py-1 text-white transition duration-150 hover:bg-blue-50 hover:text-bleu"
-              >
-                Télécharger
-              </a>
-              <br />
-            <div className="mt-2 flex items-center gap-2">
-              <label>
-                <span className="mr-2">Statut :</span>
-                <select
-                  value={req.status}
-                  onChange={(e) => updateStatus(req.id, e.target.value)}
-                  className="border rounded p-1"
+              <div>
+                <a
+                  href={req.logoUrl}
+                  download
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block rounded-lg border-2 border-bleu bg-bleu px-4 py-1 text-sm font-semibold text-white transition duration-150 hover:bg-blue-50 hover:text-bleu"
                 >
-                  <option value="en attente">En attente</option>
-                  <option value="validée">Validée</option>
-                  <option value="refusée">Refusée</option>
-                </select>
-              </label>
-              <button
-                onClick={() => deleteRequest(req.id)}
-                className="bg-red-500 text-white px-3 py-1 rounded"
-              >
-                Supprimer
-              </button>
-            </div>
-          </li>
-        ))}
-      </ul>)}
+                  Télécharger
+                </a>
+              </div>
+              <div className="mt-3 flex flex-wrap items-center gap-3">
+                <label className="text-sm font-medium text-gray-700">
+                  <span className="mr-2">Statut :</span>
+                  <select
+                    value={req.status}
+                    onChange={(e) => updateStatus(req.id, e.target.value)}
+                    className="rounded border border-gray-300 px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-300"
+                  >
+                    <option value="en attente">En attente</option>
+                    <option value="validée">Validée</option>
+                    <option value="refusée">Refusée</option>
+                  </select>
+                </label>
+                <button
+                  onClick={() => deleteRequest(req.id)}
+                  className="rounded bg-red-500 px-3 py-1 text-sm text-white transition hover:bg-red-600"
+                >
+                  Supprimer
+                </button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
     </main>
   );
 };

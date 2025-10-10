@@ -83,25 +83,26 @@ const Cart: React.FC = () => {
     }
   };
 
-  if (cart.length === 0) return <p>Votre panier est vide.</p>;
+  if (cart.length === 0)
+    return <p className="text-center text-sm text-gray-600 sm:text-base">Votre panier est vide.</p>;
 
   return (
-    <div className="p-6 flex flex-col items-center gap-4">
-      <h2 className="text-2xl font-bold mb-4 text-bleu">Votre Panier</h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+    <div className="flex w-full max-w-5xl flex-col items-center gap-4 rounded-lg bg-white px-4 py-5 shadow sm:px-6">
+      <h2 className="text-xl font-bold text-bleu sm:text-2xl">Votre Panier</h2>
+      <div className="grid w-full grid-cols-1 gap-5 md:grid-cols-2">
         {cart.map((item) => (
           <div
             key={item.id}
-            className="border rounded-lg shadow bg-white p-4 flex flex-col gap-2"
+            className="flex flex-col gap-3 rounded-lg border bg-slate-50 p-4 shadow-sm sm:p-5"
           >
             <img
               src={item.imageUrl}
               alt={item.title}
-              className="rounded-lg w-full h-48 object-cover"
+              className="h-40 w-full rounded-lg object-cover sm:h-48"
             />
 
-            <h3 className="text-lg font-bold">{item.title}</h3>
-            <p className="text-sm">
+            <h3 className="text-lg font-bold text-gray-900">{item.title}</h3>
+            <p className="text-sm text-gray-700 sm:text-base">
               {item.description.split("\n").map((line, index) => (
                 <React.Fragment key={index}>
                   {line}
@@ -110,10 +111,10 @@ const Cart: React.FC = () => {
               ))}
             </p>
             <p className="font-semibold text-bleu">{item.price} €</p>
-            <p className="text-sm">Quantité: {item.quantity}</p>
+            <p className="text-sm text-gray-600">Quantité actuelle : {item.quantity}</p>
             {/* Champ pour modifier la quantité */}
-            <div className="flex items-center gap-2">
-              <label className="text-sm">Quantité :</label>
+            <div className="flex flex-wrap items-center gap-2">
+              <label className="text-sm font-medium text-gray-700">Quantité :</label>
               <input
                 type="number"
                 min={1}
@@ -124,12 +125,12 @@ const Cart: React.FC = () => {
                     [item.id]: e.target.value,
                   }))
                 }
-                className="border p-1 rounded w-16"
+                className="w-20 rounded border px-2 py-1"
                 placeholder={String(item.quantity ?? 1)}
               />
               <button
                 onClick={() => applyQuantity(item.id)}
-                className="bg-bleu text-white px-3 py-1 rounded hover:bg-blue-600"
+                className="rounded bg-bleu px-3 py-1 text-sm text-white transition hover:bg-blue-600"
                 disabled={
                   quantityInputs[item.id] === "" ||
                   Number(quantityInputs[item.id]) < 1 ||
@@ -145,22 +146,24 @@ const Cart: React.FC = () => {
                 setCart(updatedCart);
                 localStorage.setItem("cart", JSON.stringify(updatedCart));
               }}
-              className="mt-2 bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600"
+              className="mt-1 rounded bg-red-500 px-3 py-1 text-sm text-white transition hover:bg-red-600"
             >
               Retirer
             </button>
           </div>
         ))}
       </div>
-      <p className="text-xl font-bold mt-4">Total: {total.toFixed(2)} €</p>
+      <p className="mt-2 text-lg font-bold text-gray-900 sm:text-xl">
+        Total: {total.toFixed(2)} €
+      </p>
       <button
         onClick={checkout}
         disabled={loading}
-        className="mt-4 bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600"
+        className="mt-3 rounded bg-green-500 px-4 py-2 text-white transition hover:bg-green-600 disabled:opacity-50"
       >
         {loading ? "Envoi..." : "Passer la commande"}
       </button>
-      {message && <p className="mt-2 text-red-600">{message}</p>}
+      {message && <p className="mt-2 text-sm text-red-600 sm:text-base">{message}</p>}
     </div>
   );
 };

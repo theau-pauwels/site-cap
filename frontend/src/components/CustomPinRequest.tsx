@@ -51,12 +51,12 @@ const CustomPinRequest: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col items-center gap-8 p-6">
+    <div className="flex flex-col items-center gap-6 px-4 py-6 sm:gap-8 sm:px-6">
       <form
         onSubmit={handleSubmit}
-        className="flex flex-col gap-4 p-4 border rounded-xl shadow-md w-full max-w-md bg-white"
+        className="flex w-full max-w-md flex-col gap-4 rounded-xl border bg-white px-4 py-5 shadow-md sm:px-6"
       >
-        <h2 className="text-xl font-bold text-bleu">Demande de Pins personnalisé</h2>
+        <h2 className="text-lg font-bold text-bleu sm:text-xl">Demande de Pins personnalisé</h2>
 
         <input
           type="text"
@@ -94,13 +94,13 @@ const CustomPinRequest: React.FC = () => {
 
         <button
           type="submit"
-          className="bg-green-500 text-white rounded p-2 hover:bg-green-600"
+          className="rounded bg-green-500 px-4 py-2 text-white transition hover:bg-green-600"
         >
           Envoyer
         </button>
 
-        {success && <p className="text-green-600">{success}</p>}
-        {error && <p className="text-red-600">{error}</p>}
+        {success && <p className="text-sm text-green-600 sm:text-base">{success}</p>}
+        {error && <p className="text-sm text-red-600 sm:text-base">{error}</p>}
       </form>
     </div>
   );
