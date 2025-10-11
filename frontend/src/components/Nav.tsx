@@ -163,7 +163,7 @@ export default function Nav() {
                     aria-expanded={showMobileMenu}
                     className="flex items-center gap-1 rounded-md px-2 py-1 focus:outline-none focus:ring-2 focus:ring-bleu focus:ring-offset-2"
                   >
-                    Connecté : <strong>{me.identifiant}</strong> ({me.role})
+                    Connecté
                     <svg width="16" height="16" fill="currentColor" className="ml-1 text-bleu" viewBox="0 0 20 20">
                       <path
                         fillRule="evenodd"

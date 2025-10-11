@@ -73,6 +73,7 @@ class Order(db.Model):
     )
     status = db.Column(db.String, default="en attente")
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    archived = db.Column(db.Boolean, nullable=False, default=False)
 
     items = relationship(
         "OrderItem",

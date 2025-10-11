@@ -204,16 +204,9 @@ def delete_user(user_id):
         return jsonify({"error": "Erreur lors de la suppression"}), 500
 
 # -------------------- Orders (admin) --------------------
-@bp_admin_orders.route("/api/admin/orders", methods=["GET"])
-@login_required
-def list_orders():
-    if not is_admin():
-        return jsonify({"error": "Unauthorized"}), 403
-
-    orders = Order.query.order_by(Order.created_at.desc()).all()
+def _serialize_orders(orders):
     pins = read_pins()  # récupère tous les pins avec leur stock
     pin_map = {str(p.get("id")): p for p in pins}
-
     data = []
     for o in orders:
         items = []
@@ -235,10 +228,41 @@ def list_orders():
             "status": o.status,
             "created_at": to_brussels_iso(o.created_at),
             "items": items,
-            "total_price": total_price
+            "total_price": total_price,
+            "archived": bool(o.archived),
         })
 
-    return jsonify(data)
+    return data
+
+
+@bp_admin_orders.route("/api/admin/orders", methods=["GET"])
+@login_required
+def list_orders():
+    if not is_admin():
+        return jsonify({"error": "Unauthorized"}), 403
+
+    orders = (
+        Order.query.filter_by(archived=False)
+        .order_by(Order.created_at.desc())
+        .all()
+    )
+
+    return jsonify(_serialize_orders(orders))
+
+
+@bp_admin_orders.route("/api/admin/orders/archived", methods=["GET"])
+@login_required
+def list_archived_orders():
+    if not is_admin():
+        return jsonify({"error": "Unauthorized"}), 403
+
+    orders = (
+        Order.query.filter_by(archived=True)
+        .order_by(Order.created_at.desc())
+        .all()
+    )
+
+    return jsonify(_serialize_orders(orders))
 
 
 @bp_admin_orders.route("/api/admin/orders/<order_id>", methods=["PATCH"])
@@ -252,37 +276,51 @@ def update_order_status(order_id):
         return jsonify({"error": "Commande introuvable"}), 404
 
     data = request.get_json() or {}
-    new_status = data.get("status")
-    if not new_status:
-        return jsonify({"error": "Status manquant"}), 400
 
+    wants_status_update = "status" in data
+    wants_archive_update = "archived" in data
+
+    if not wants_status_update and not wants_archive_update:
+        return jsonify({"error": "Aucune mise à jour demandée"}), 400
+
+    new_status = data.get("status")
     old_status = order.status
 
-    pins_snapshot = read_pins()
-    pin_map = {str(p.get("id")): p for p in pins_snapshot}
+    going_to_shipped = False
+    leaving_shipped = False
+    if wants_status_update:
+        if not new_status:
+            return jsonify({"error": "Status manquant"}), 400
 
-    going_to_shipped = old_status != "expédiée" and new_status == "expédiée"
-    leaving_shipped = old_status == "expédiée" and new_status != "expédiée"
+        going_to_shipped = old_status != "expédiée" and new_status == "expédiée"
+        leaving_shipped = old_status == "expédiée" and new_status != "expédiée"
 
-    if going_to_shipped:
-        for item in order.items:
-            pin = pin_map.get(str(item.pin_id))
-            if not pin:
-                return jsonify({"error": f"Article introuvable pour l'id {item.pin_id}"}), 404
-            current_stock = int(pin.get("stock", 0))
-            if item.quantity > current_stock:
-                title = pin.get("title") or item.title or "cet article"
-                return jsonify({
-                    "error": f"Stock insuffisant pour {title}",
-                    "available": current_stock,
-                    "requested": item.quantity,
-                }), 400
+        if going_to_shipped:
+            pins_snapshot = read_pins()
+            pin_map = {str(p.get("id")): p for p in pins_snapshot}
+            for item in order.items:
+                pin = pin_map.get(str(item.pin_id))
+                if not pin:
+                    return jsonify({"error": f"Article introuvable pour l'id {item.pin_id}"}), 404
+                current_stock = int(pin.get("stock", 0))
+                if item.quantity > current_stock:
+                    title = pin.get("title") or item.title or "cet article"
+                    return jsonify({
+                        "error": f"Stock insuffisant pour {title}",
+                        "available": current_stock,
+                        "requested": item.quantity,
+                    }), 400
 
-    order.status = new_status
+        order.status = new_status
+
+    if wants_archive_update:
+        order.archived = bool(data.get("archived"))
+
     db.session.commit()
 
-    # Mise à jour du stock côté backend
-    if going_to_shipped or leaving_shipped:
+    # Mise à jour du stock côté backend si le statut a changé
+    status_changed = wants_status_update and old_status != order.status
+    if status_changed and (going_to_shipped or leaving_shipped):
 
         for item in order.items:
             delta = -item.quantity if going_to_shipped else item.quantity
@@ -302,11 +340,18 @@ def update_order_status(order_id):
             "currentStock": int(pin.get("stock", 0)) if pin else 0
         })
 
+    total_price = round(
+        sum(float(it["price"]) * int(it["quantity"]) for it in items),
+        2,
+    )
+
     return jsonify({
         "ok": True,
         "id": order.id,
         "status": order.status,
-        "items": items
+        "items": items,
+        "archived": order.archived,
+        "total_price": total_price,
     })
 
 
