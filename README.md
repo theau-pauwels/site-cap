@@ -78,6 +78,7 @@ site-cap/
 ├── backend/           # Flask + API REST
 │   ├── app/           # modèles, routes, logique
 │   ├── scripts/       # scripts utilitaires (ex: ajout pin's en lot)
+│   ├── committee.json # comité et helpers actuels
 │   └── wsgi.py        # point d'entrée Gunicorn
 ├── frontend/          # Astro
 │   ├── src/pages/     # pages (vitrine, panier, admin…)
